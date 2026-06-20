@@ -1,0 +1,29 @@
+{
+  "name": "bharat-market-terminal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Original NSE/BSE-ready trading terminal starter with real-time market-data adapter layer, dummy portfolio, dark/light UI, and live quote grid.",
+  "workspaces": [
+    "apps/web",
+    "apps/market-server",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,market -c blue,green \"npm run dev:web\" \"npm run dev:market\"",
+    "dev:web": "npm --workspace apps/web run dev",
+    "dev:market": "npm --workspace apps/market-server run dev",
+    "build": "npm --workspace apps/web run build && npm --workspace apps/market-server run build",
+    "start:web": "npm --workspace apps/web run start",
+    "start:market": "npm --workspace apps/market-server run start",
+    "lint": "npm --workspace apps/web run lint",
+    "typecheck": "npm --workspace apps/web run typecheck && npm --workspace apps/market-server run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20.11.0",
+    "npm": ">=10.0.0"
+  }
+}

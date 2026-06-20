@@ -1,0 +1,30 @@
+services:
+  market-server:
+    build:
+      context: .
+      dockerfile: apps/market-server/Dockerfile
+    ports:
+      - "4100:4100"
+    environment:
+      PORT: 4100
+      CORS_ORIGIN: http://localhost:3000
+      MARKET_DATA_PROVIDER: mock
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4100/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_MARKET_WS_URL: http://localhost:4100
+      NEXT_PUBLIC_MARKET_REST_URL: http://localhost:4100
+      NEXT_PUBLIC_APP_NAME: Bharat Market Terminal
+    depends_on:
+      market-server:
+        condition: service_healthy
