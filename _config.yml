@@ -1,0 +1,12 @@
+title: "bharat-market-terminal"
+exclude:
+  - ".env.example"
+  - ".gitignore"
+  - "LICENSE"
+  - "README.md"
+  - "apps"
+  - "docker-compose.yml"
+  - "docs"
+  - "package-lock.json"
+  - "package.json"
+  - "packages"
